@@ -7,3 +7,4 @@
 
 # Change log (week 8)
 - 2026-11-29 12:56:58 branch week-8 created from main (0b65868); plans updated. Baseline 41 pass.
+- 2026-11-29 12:58:05 step 1: backtest.py, push_paper_bet, synthetic league, 4 backtest tests. 45 pass.

@@ -62,16 +62,32 @@ def place_paper_bet(game_id: str, side: str, american_odds: float, stake: float 
     return ledger
 
 
-# Settles one open bet as won or lost and records the fake bankroll afterward.
-def settle_paper_bet(bet_id: int, won: bool, path: Path = LEDGER_FILE) -> pd.DataFrame:
+# Closes one open bet with the given status and profit, then records the fake bankroll afterward.
+def close_paper_bet(bet_id: int, status: str, profit: float, path: Path = LEDGER_FILE) -> pd.DataFrame:
     ledger = load_ledger(path)
     position = ledger.index[(ledger["bet_id"] == bet_id) & (ledger["status"] == "open")]
     if len(position) == 0:
         raise ValueError("No open bet with that id")
     index = position[0]
-    stake, odds = ledger.loc[index, "stake"], ledger.loc[index, "american_odds"]
-    ledger.loc[index, "status"] = "won" if won else "lost"
-    ledger.loc[index, "profit"] = winning_profit(odds, stake) if won else -stake
+    ledger.loc[index, "status"] = status
+    ledger.loc[index, "profit"] = profit
     ledger.loc[index, "bankroll_after"] = current_bankroll(ledger)
     save_ledger(ledger, path)
     return ledger
+
+
+# Settles one open bet as won or lost at its recorded odds.
+def settle_paper_bet(bet_id: int, won: bool, path: Path = LEDGER_FILE) -> pd.DataFrame:
+    ledger = load_ledger(path)
+    position = ledger.index[(ledger["bet_id"] == bet_id) & (ledger["status"] == "open")]
+    if len(position) == 0:
+        raise ValueError("No open bet with that id")
+    stake, odds = ledger.loc[position[0], "stake"], ledger.loc[position[0], "american_odds"]
+    if won:
+        return close_paper_bet(bet_id, "won", winning_profit(odds, stake), path)
+    return close_paper_bet(bet_id, "lost", -stake, path)
+
+
+# Settles a tied game as a push: the fake stake comes back, so profit is zero.
+def push_paper_bet(bet_id: int, path: Path = LEDGER_FILE) -> pd.DataFrame:
+    return close_paper_bet(bet_id, "push", 0.0, path)
