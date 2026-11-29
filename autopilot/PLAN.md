@@ -30,5 +30,8 @@ Reading, printing or committing .env or keys; sportsbook accounts; real money or
 4. Recalibration and re-score.
 5. Docs, REPORT.md, reports/, push, merge.
 
+## Status
+Steps 1 to 5 done. 60 of 60 tests pass, cold start included.
+
 ## Goal message
 The /goal message pasted on 2026-11-29 (week 8).

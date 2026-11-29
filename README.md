@@ -13,9 +13,10 @@ The market is hard to beat, so finding the model does not beat it is a valid res
     .venv/bin/python scripts/compare_upcoming.py   # model vs market table
     .venv/bin/pytest                               # unit tests
 
-## Status (week 7)
-Added: nflverse team stats pipeline, leak-free pre-game features, logistic regression model, time split (train through 2022, test 2023 on), Brier and log loss scoring, calibration chart, fake-money paper ledger (data/ledger.csv).
-Result: on 990 held-out games the model beats plain Elo but not the no-vig market. See REPORT.md.
+## Status (week 8)
+Added: walk-forward backtester (train on past seasons only), data-leakage guard, season-by-season scoring, paper ROI with bootstrap intervals, and recalibration fit on earlier seasons.
+Result: on 990 games (2023 to 2026) the model does not beat the no-vig market, and paper betting loses 5.6% to 8.0% at thresholds 0.02, 0.05 and 0.08 (intervals include zero). Recalibration did not improve Brier or log loss. The moneylines are not verified closing lines. See REPORT.md.
 
-    .venv/bin/python scripts/evaluate_week7.py   # held-out comparison, writes reports/
-    .venv/bin/python scripts/compare_live.py     # upcoming games: Elo vs model vs market
+    .venv/bin/python scripts/run_week8.py          # backtest and recalibration from cached data, writes reports/
+    .venv/bin/python scripts/evaluate_week7.py     # week 7 held-out comparison
+    .venv/bin/python scripts/compare_live.py       # upcoming games: Elo vs model vs market (may use the 1 daily odds call)

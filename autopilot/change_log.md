@@ -11,3 +11,4 @@
 - 2026-11-29 12:58:42 step 2: leakage guard and poison tests. First poison test missed an injected leak (removed shift) because it never poisoned the predicted game itself; fixed to poison on-or-after the cutoff, now fails under that injected leak. 53 pass.
 - 2026-11-29 12:59:01 step 3: season scores, ROI intervals, run_week8.py; ledgers cross-checked against the games file. Moneyline columns re-checked in the nflreadr dictionary and nfldata DATASETS.md: no timing or closing statement. 57 pass.
 - 2026-11-29 12:59:50 step 4: recalibrate.py (Platt, 5 prior seasons), report script, 3 new tests. Result: Brier and log loss effectively unchanged; bin gap smaller. Found that the week 7 claim about the market curve was wrong (market 0.3-0.4 bin: 0.352 predicted, 0.282 actual). 60 pass.
+- 2026-11-29 13:00:55 step 5: README, REPORT.md, LOG.md, PLAN.md, week-8.md. Cold start in a fresh shell: 60 pass, run_week8.py reproduces results (only ledger timestamps differ).
