@@ -4,3 +4,6 @@
 - 2026-11-18 09:40:07 steps 3-6 built: model.py, evaluate.py, ledger.py, scripts/evaluate_week7.py; 38 tests pass. Held-out 2023-2026 (990 games): model brier .2219 ll .6336, elo .2267/.6448, market .2109/.6098. Model does not beat market.
 - 2026-11-18 09:40:14 Mistake: stats CSVs in data/raw were committed locally (unpushed). Fixed by soft reset of that one unpushed commit, ignoring data/raw/*.csv, recommitting. Never pushed.
 - 2026-11-18 09:41:14 steps 7-8: compare_live.py, upcoming.py, tests (41 pass), docs, REPORT.md. Live pull ok (29 games, 499 left).
+
+# Change log (week 8)
+- 2026-11-29 12:56:58 branch week-8 created from main (0b65868); plans updated. Baseline 41 pass.

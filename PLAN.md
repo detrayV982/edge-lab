@@ -1,6 +1,6 @@
 # Edge Lab Plan
 
-Active week: 7
+Active week: 8
 
 Edge Lab is an NFL betting analysis tool. It never places real bets or touches real money. Paper bets use fake money only.
 Goal: compare my own win-probability model to the market. Finding that the model does not beat the market is a valid result and gets reported honestly.
@@ -23,8 +23,11 @@ Goal: compare my own win-probability model to the market. Finding that the model
 - [DONE] Added (instructor request): first real model-vs-market comparison on held-out seasons, using moneylines in nflverse_games.csv as the market; Brier, log loss, calibration side by side; optional cached live pull if a key exists
 
 ## Week 8: backtest (light scope, Thanksgiving week)
-- [ ] Backtester with a data-leakage guard
-- [ ] Compare results to the closing line
+- [ ] Walk-forward backtester (src/edgelab/backtest.py), flat fake stake, thresholds 0.02, 0.05, 0.08
+- [ ] Data-leakage guard, with poisoned-future-row tests
+- [ ] Compare to the closing line: Brier and log loss by season, paper ROI after vig with bootstrap 95% interval
+- [ ] Added (instructor question: what will you try to close the gap?): recalibration fit only on earlier seasons, then re-score
+- [ ] Docs: README, REPORT.md, reports/
 
 ## Week 9: UI and show and tell
 - [ ] Simple web UI
