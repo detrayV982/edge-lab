@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from edgelab.backtest import LeakageError, assert_no_leakage, walk_forward
+from edgelab.recalibrate import add_recalibrated
 from synthetic_league import make_features, make_games, make_stats
 
 CUTOFFS = ["2023-10-06", "2024-10-06", "2025-09-01"]  # each one is a game day in the made-up league
@@ -26,7 +27,8 @@ def poison_from(cutoff: str) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 # Predictions indexed by game so two runs can be compared row by row.
 def predictions_by_game(features: pd.DataFrame) -> pd.DataFrame:
-    return walk_forward(features).set_index("game_id")[["gameday", "model_prob"]]
+    predictions = add_recalibrated(features, walk_forward(features))
+    return predictions.set_index("game_id")[["gameday", "model_prob", "recal_prob"]]
 
 
 # A game's own result and everything after it can change without moving any prediction made by kickoff.
@@ -37,7 +39,8 @@ def test_poisoned_future_does_not_change_earlier_predictions(cutoff):
     earlier = clean["gameday"] <= cutoff
     assert (clean["gameday"] == cutoff).any() and (~earlier).any()
     pd.testing.assert_frame_equal(clean[earlier], poisoned.loc[clean[earlier].index], check_exact=True)
-    assert not np.allclose(clean.loc[~earlier, "model_prob"], poisoned.loc[clean[~earlier].index, "model_prob"])
+    for column in ["model_prob", "recal_prob"]:
+        assert not np.allclose(clean.loc[~earlier, column], poisoned.loc[clean[~earlier].index, column])
 
 
 # A two-column table of game dates for calling the guard directly.
@@ -65,3 +68,13 @@ def test_guard_fires_inside_the_backtester():
     features.loc[victim, "gameday"] = "2024-10-01"
     with pytest.raises(LeakageError):
         walk_forward(features)
+
+
+# The recalibration path stops too when a future game sits inside its validation window.
+def test_guard_fires_inside_recalibration():
+    features = make_features()
+    predictions = walk_forward(features)
+    victim = features.index[(features["season"] == 2020) & features["elo_diff"].notna()][-1]
+    features.loc[victim, "gameday"] = "2024-10-01"
+    with pytest.raises(LeakageError):
+        add_recalibrated(features, predictions)

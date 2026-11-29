@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd
 
@@ -10,7 +11,9 @@ from edgelab.backtest import THRESHOLDS, roi_summary, run_paper_bets, walk_forwa
 from edgelab.evaluate import decided_games, mean_interval, season_scores, squared_error_gap
 from edgelab.features import build_features
 from edgelab.games import completed_games, load_games
+from edgelab.recalibrate import add_recalibrated
 from edgelab.team_stats import load_team_stats
+from week8_recalibration import report_recalibration
 
 REPORT_FOLDER = Path("reports")
 
@@ -58,8 +61,10 @@ def report_backtest(predictions: pd.DataFrame) -> None:
 # Runs the walk-forward predictions and every week 8 report.
 def main() -> None:
     REPORT_FOLDER.mkdir(exist_ok=True)
-    predictions = walk_forward(load_features())
+    features = load_features()
+    predictions = walk_forward(features)
     report_backtest(predictions)
+    report_recalibration(add_recalibrated(features, predictions), REPORT_FOLDER)
 
 
 if __name__ == "__main__":
