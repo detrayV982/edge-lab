@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from edgelab.evaluate import add_market_probability
+from edgelab.evaluate import add_market_probability, mean_interval
 from edgelab.features import FEATURE_COLUMNS
 from edgelab.ledger import (FLAT_STAKE, current_bankroll, load_ledger, place_paper_bet,
                             push_paper_bet, settle_paper_bet)
@@ -93,3 +93,15 @@ def run_paper_bets(predictions: pd.DataFrame, threshold: float, path: Path) -> t
         if side is not None and not bet_on_game(game, side, path):
             skipped += 1
     return load_ledger(path), skipped
+
+
+# Paper results for one ledger: counts, profit, return on money staked and its bootstrap 95% interval.
+def roi_summary(ledger: pd.DataFrame) -> dict:
+    returns = (ledger["profit"].astype(float) / ledger["stake"].astype(float))
+    low, high = mean_interval(returns)
+    staked = float(ledger["stake"].sum())
+    profit = float(ledger["profit"].sum())
+    return {"bets": len(ledger), "won": int((ledger["status"] == "won").sum()),
+            "lost": int((ledger["status"] == "lost").sum()), "push": int((ledger["status"] == "push").sum()),
+            "staked": staked, "profit": profit, "roi": profit / staked if staked else float("nan"),
+            "roi_low": low, "roi_high": high}
