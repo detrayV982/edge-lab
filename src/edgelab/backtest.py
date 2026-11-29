@@ -12,6 +12,20 @@ from edgelab.model import FIRST_TEST_SEASON, FIRST_TRAIN_SEASON, fit_model, labe
 THRESHOLDS = [0.02, 0.05, 0.08]
 
 
+class LeakageError(ValueError):
+    """Raised when a training game is not strictly earlier than every game being predicted."""
+
+
+# Refuses to continue if any training game is dated on or after a game it will predict.
+def assert_no_leakage(train: pd.DataFrame, predict: pd.DataFrame) -> None:
+    train_dates, predict_dates = pd.to_datetime(train["gameday"]), pd.to_datetime(predict["gameday"])
+    if train_dates.isna().any() or predict_dates.isna().any():
+        raise LeakageError("A game has no date, so its order cannot be checked")
+    if train_dates.max() >= predict_dates.min():
+        raise LeakageError(f"Training game dated {train_dates.max().date()} is not before "
+                           f"predicted game dated {predict_dates.min().date()}")
+
+
 # Finished games from the training years before the given season; ties are dropped.
 def training_games(features: pd.DataFrame, season: int) -> pd.DataFrame:
     labeled = labeled_games(features)
@@ -24,8 +38,9 @@ def season_games(features: pd.DataFrame, season: int) -> pd.DataFrame:
     return finished[finished["season"] == season]
 
 
-# Fits on the training games and returns home win probabilities for the games to predict.
+# Checks for leakage, fits on the training games and returns home win probabilities.
 def fit_and_predict(train: pd.DataFrame, predict: pd.DataFrame) -> pd.Series:
+    assert_no_leakage(train, predict)
     return predict_home_probability(fit_model(train), predict)
 
 

@@ -8,3 +8,4 @@
 # Change log (week 8)
 - 2026-11-29 12:56:58 branch week-8 created from main (0b65868); plans updated. Baseline 41 pass.
 - 2026-11-29 12:58:05 step 1: backtest.py, push_paper_bet, synthetic league, 4 backtest tests. 45 pass.
+- 2026-11-29 12:58:42 step 2: leakage guard and poison tests. First poison test missed an injected leak (removed shift) because it never poisoned the predicted game itself; fixed to poison on-or-after the cutoff, now fails under that injected leak. 53 pass.
