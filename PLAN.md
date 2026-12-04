@@ -34,9 +34,9 @@ Goal: compare my own win-probability model to the market. Finding that the model
 - [DONE] Plain-language explanation for each pick (src/edgelab/explain.py), with jargon and reading-level tests
 - [DONE] Track record section on the site (model vs market scores and week 8 paper ROI)
 - [DONE] Added (instructor request): note how the explanation reads to someone who does not bet (LOG.md)
-- [ ] Deploy (first week this is allowed): GitHub Pages from docs/ on main only; Pages is switched on by hand
+- [DONE] Deploy (first week this is allowed): docs/ pushed to main for GitHub Pages; switching Pages on is done by hand and is still to do
 - [DONE] Prep show and tell for Mon Dec 7 (SHOWANDTELL.md)
-- [ ] README and REPORT.md
+- [DONE] README and REPORT.md
 
 ## Week 10 (final due Sun Dec 13): polish
 - [ ] Polish
