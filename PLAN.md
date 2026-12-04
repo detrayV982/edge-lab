@@ -32,7 +32,7 @@ Goal: compare my own win-probability model to the market. Finding that the model
 ## Week 9 (due Sun Dec 6): UI and show and tell
 - [DONE] Simple web UI (static page in docs/, built by scripts/build_site.py from cached data)
 - [DONE] Plain-language explanation for each pick (src/edgelab/explain.py), with jargon and reading-level tests
-- [ ] Track record section on the site (model vs market scores and week 8 paper ROI)
+- [DONE] Track record section on the site (model vs market scores and week 8 paper ROI)
 - [ ] Added (instructor request): note how the explanation reads to someone who does not bet (LOG.md)
 - [ ] Deploy (first week this is allowed): GitHub Pages from docs/ on main only; Pages is switched on by hand
 - [ ] Prep show and tell for Mon Dec 7 (SHOWANDTELL.md)

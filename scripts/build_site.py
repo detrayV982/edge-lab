@@ -13,6 +13,7 @@ import pandas as pd
 from edgelab.games import GAMES_FILE, completed_games
 from edgelab.site_data import game_records, predict_upcoming
 from edgelab.team_stats import FIRST_SEASON, KEPT_COLUMNS, stats_path
+from edgelab.track_record import load_track_record
 
 DATA_FILE = ROOT / "docs" / "data.js"
 
@@ -30,7 +31,8 @@ def load_cached() -> tuple[pd.DataFrame, pd.DataFrame]:
 def site_content(games: pd.DataFrame, stats: pd.DataFrame, as_of: str) -> dict:
     return {"built_on": as_of,
             "results_through": str(completed_games(games)["gameday"].max()),
-            "games": game_records(predict_upcoming(games, stats, as_of))}
+            "games": game_records(predict_upcoming(games, stats, as_of)),
+            "track_record": load_track_record(ROOT / "reports")}
 
 
 # Writes the content as a small script file, so the page also works when opened straight from disk.

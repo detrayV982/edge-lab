@@ -45,4 +45,22 @@ function showGames(content) {
   content.games.forEach((game) => list.append(gameCard(game)));
 }
 
+// One table row from a list of cell texts.
+function tableRow(cells) {
+  const row = element("tr");
+  cells.forEach((cell) => row.append(element("td", cell)));
+  return row;
+}
+
+// Fills the track record tables from the saved test results.
+function showTrackRecord(record) {
+  document.getElementById("period").textContent =
+    "Tested on " + record.games + " games, " + record.period + ", each season predicted using only earlier seasons.";
+  record.scores.forEach((score) => document.getElementById("scores")
+    .append(tableRow([score.name, score.model, score.market])));
+  record.bets.forEach((bet) => document.getElementById("bets")
+    .append(tableRow([bet.edge_points + " points", String(bet.bets), bet.roi, bet.interval])));
+}
+
 showGames(window.EDGE_LAB);
+showTrackRecord(window.EDGE_LAB.track_record);

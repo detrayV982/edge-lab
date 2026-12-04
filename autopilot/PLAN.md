@@ -27,7 +27,7 @@ Reading, printing or committing .env or keys; sportsbook accounts; real money or
 7. README, REPORT.md, merge.
 
 ## Status
-Steps 1 and 2 done (85 tests pass). Reading check needed several wording passes; say so in REPORT.md.
+Steps 1 to 3 done (89 tests pass). Reading check needed several wording passes; say so in REPORT.md.
 
 ## Goal message
 The /goal message pasted on 2026-12-04 (week 9).

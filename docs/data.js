@@ -145,5 +145,42 @@ window.EDGE_LAB = {
    "gap_points": -12,
    "explanation": "Our model picks the Seahawks, with a lead in team strength and recent defense, not rest or recent offense. The betting market likes them more, and it beat our model each season we tested."
   }
- ]
+ ],
+ "track_record": {
+  "verdict": "The model does not beat the market, and paper betting with it lost money.",
+  "period": "2023 season to November 12, 2026",
+  "games": 990,
+  "scores": [
+   {
+    "name": "Brier score",
+    "model": "0.2220",
+    "market": "0.2109"
+   },
+   {
+    "name": "Log loss",
+    "model": "0.6337",
+    "market": "0.6098"
+   }
+  ],
+  "bets": [
+   {
+    "edge_points": 2,
+    "bets": 798,
+    "roi": "-5.6%",
+    "interval": "-14.4% to +3.3%"
+   },
+   {
+    "edge_points": 5,
+    "bets": 549,
+    "roi": "-7.3%",
+    "interval": "-18.2% to +3.3%"
+   },
+   {
+    "edge_points": 8,
+    "bets": 353,
+    "roi": "-8.0%",
+    "interval": "-21.6% to +5.9%"
+   }
+  ]
+ }
 };

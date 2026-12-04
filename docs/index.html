@@ -16,9 +16,29 @@
     <section>
       <h2>Next games</h2>
       <p id="freshness" class="small"></p>
-      <p class="small">All chances are for the home team to win. The market chance comes from the moneyline in the free nflverse games file, with the bookmaker's margin removed. That line has no time stamp and may not be the final one. The gap is the model minus the market. A gap is more likely a model mistake than a chance to profit.</p>
+      <p class="small">All chances are for the home team to win. The market chance comes from the betting prices in the free nflverse games file, with the bookmaker's cut removed. Those prices have no time stamp and may not be the final ones. The gap is the model minus the market. A gap is more likely a model mistake than a chance to profit.</p>
       <noscript><p>This page needs JavaScript to list the games.</p></noscript>
       <div id="games"></div>
+    </section>
+    <section>
+      <h2>Track record</h2>
+      <p id="verdict"><strong>The model does not beat the market, and paper betting with it lost money.</strong></p>
+      <p id="period" class="small"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Score (lower is better)</th><th>Model</th><th>Market</th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table>
+      </div>
+      <p class="small">Both scores measure how far the stated chances were from what happened.</p>
+      <h3>Paper bets with fake money</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bet when model is above market by</th><th>Bets</th><th>Return</th><th>Likely range (95%)</th></tr></thead>
+          <tbody id="bets"></tbody>
+        </table>
+      </div>
+      <p class="small">Return is profit divided by fake money staked, after the bookmaker's cut. Each likely range includes zero, so the true size of the loss is uncertain. Nothing here points to a profit.</p>
     </section>
   </main>
   <footer class="small">
