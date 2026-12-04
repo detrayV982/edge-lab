@@ -31,7 +31,8 @@ function gameCard(game) {
   numbers.append(numberBox("Model: home win", game.model_percent + "%"),
     numberBox("Market: home win", market), numberBox("Gap", gapText(game.gap_points)));
   card.append(element("h3", game.away + " at " + game.home),
-    element("div", "Week " + game.week + ", " + game.date, "small"), numbers);
+    element("div", "Week " + game.week + ", " + game.date, "small"), numbers,
+    element("p", game.explanation));
   return card;
 }
 

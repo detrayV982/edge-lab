@@ -4,7 +4,8 @@ import pandas as pd
 from edgelab.backtest import fit_and_predict, training_games
 from edgelab.elo import build_ratings
 from edgelab.evaluate import market_home_probability
-from edgelab.features import build_features
+from edgelab.explain import explain_pick
+from edgelab.features import FEATURE_COLUMNS, build_features
 from edgelab.games import completed_games, normalize_team_codes
 from edgelab.teams import TEAM_ABBREVIATIONS
 from edgelab.upcoming import latest_form, upcoming_features
@@ -60,10 +61,12 @@ def game_record(game: pd.Series) -> dict:
     market = market_home_probability(game["home_moneyline"], game["away_moneyline"])
     model_percent = to_percent(game["model_prob"])
     market_percent = None if market is None else to_percent(market)
+    home, away = TEAM_NICKNAMES[game["home_team"]], TEAM_NICKNAMES[game["away_team"]]
+    explanation = explain_pick(home, away, model_percent, market_percent, game[FEATURE_COLUMNS].to_dict())
     return {"game_id": game["game_id"], "week": int(game["week"]), "date": game["gameday"],
-            "home": TEAM_NICKNAMES[game["home_team"]], "away": TEAM_NICKNAMES[game["away_team"]],
-            "model_percent": model_percent, "market_percent": market_percent,
-            "gap_points": None if market_percent is None else model_percent - market_percent}
+            "home": home, "away": away, "model_percent": model_percent, "market_percent": market_percent,
+            "gap_points": None if market_percent is None else model_percent - market_percent,
+            "explanation": explanation}
 
 
 # One record per upcoming game, in kickoff order.

@@ -10,7 +10,8 @@ window.EDGE_LAB = {
    "away": "Bengals",
    "model_percent": 37,
    "market_percent": 25,
-   "gap_points": 12
+   "gap_points": 12,
+   "explanation": "Our model picks the Bengals, with a lead in team strength and recent offense, not rest or recent defense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_DET_ATL",
@@ -20,7 +21,8 @@ window.EDGE_LAB = {
    "away": "Lions",
    "model_percent": 28,
    "market_percent": 30,
-   "gap_points": -2
+   "gap_points": -2,
+   "explanation": "Our model picks the Lions, with a lead in team strength, rest, recent offense and recent defense. The betting market is close to our view, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_GB_NO",
@@ -30,7 +32,8 @@ window.EDGE_LAB = {
    "away": "Packers",
    "model_percent": 31,
    "market_percent": 30,
-   "gap_points": 1
+   "gap_points": 1,
+   "explanation": "Our model picks the Packers, with a lead in team strength, rest, recent offense and recent defense. The betting market is close to our view, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_JAX_CHI",
@@ -40,7 +43,8 @@ window.EDGE_LAB = {
    "away": "Jaguars",
    "model_percent": 51,
    "market_percent": 60,
-   "gap_points": -9
+   "gap_points": -9,
+   "explanation": "Our model picks the Bears, with a lead in rest, not team strength, recent offense or recent defense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_LAC_TB",
@@ -50,7 +54,8 @@ window.EDGE_LAB = {
    "away": "Chargers",
    "model_percent": 66,
    "market_percent": 72,
-   "gap_points": -6
+   "gap_points": -6,
+   "explanation": "Our model picks the Buccaneers, with a lead in recent offense and recent defense, not team strength or rest. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_SF_NYG",
@@ -60,7 +65,8 @@ window.EDGE_LAB = {
    "away": "49ers",
    "model_percent": 32,
    "market_percent": 26,
-   "gap_points": 6
+   "gap_points": 6,
+   "explanation": "Our model picks the 49ers, with a lead in team strength and recent offense, not rest or recent defense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_WAS_TEN",
@@ -70,7 +76,8 @@ window.EDGE_LAB = {
    "away": "Commanders",
    "model_percent": 34,
    "market_percent": 36,
-   "gap_points": -2
+   "gap_points": -2,
+   "explanation": "Our model picks the Commanders, with a lead in team strength, recent offense and recent defense, not rest. The betting market is close to our view, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_MIA_DEN",
@@ -80,7 +87,8 @@ window.EDGE_LAB = {
    "away": "Dolphins",
    "model_percent": 81,
    "market_percent": 90,
-   "gap_points": -9
+   "gap_points": -9,
+   "explanation": "Our model picks the Broncos, with a lead in team strength, rest, recent offense and recent defense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_PHI_ARI",
@@ -90,7 +98,8 @@ window.EDGE_LAB = {
    "away": "Eagles",
    "model_percent": 38,
    "market_percent": 35,
-   "gap_points": 3
+   "gap_points": 3,
+   "explanation": "Our model picks the Eagles, with a lead in team strength, rest and recent defense, not recent offense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_BUF_NE",
@@ -100,7 +109,8 @@ window.EDGE_LAB = {
    "away": "Bills",
    "model_percent": 38,
    "market_percent": 19,
-   "gap_points": 19
+   "gap_points": 19,
+   "explanation": "Our model picks the Bills, with a lead in team strength, rest and recent defense, not recent offense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_CAR_MIN",
@@ -110,7 +120,8 @@ window.EDGE_LAB = {
    "away": "Panthers",
    "model_percent": 64,
    "market_percent": 73,
-   "gap_points": -9
+   "gap_points": -9,
+   "explanation": "Our model picks the Vikings, with a lead in team strength, rest and recent defense, not recent offense. The betting market likes them more, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_HOU_PIT",
@@ -120,7 +131,8 @@ window.EDGE_LAB = {
    "away": "Texans",
    "model_percent": 56,
    "market_percent": 45,
-   "gap_points": 11
+   "gap_points": 11,
+   "explanation": "Our model picks the Steelers, with a lead in rest and recent defense, not team strength or recent offense. The betting market picks the other team, and it beat our model each season we tested."
   },
   {
    "game_id": "2026_13_DAL_SEA",
@@ -130,7 +142,8 @@ window.EDGE_LAB = {
    "away": "Cowboys",
    "model_percent": 60,
    "market_percent": 72,
-   "gap_points": -12
+   "gap_points": -12,
+   "explanation": "Our model picks the Seahawks, with a lead in team strength and recent defense, not rest or recent offense. The betting market likes them more, and it beat our model each season we tested."
   }
  ]
 };

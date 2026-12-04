@@ -16,3 +16,4 @@
 # Change log (week 9)
 - 2026-12-04 10:31 branch week-9 created from main (fe2f4bf); plans updated. Baseline 60 pass.
 - 2026-12-04 step 1: refreshed nflverse games and 2026 stats from GitHub (results through 2026-12-03; dated copies of the old files kept in data/raw). site_data.py, build_site.py, docs/, 5 tests. 65 pass.
+- 2026-12-04 step 2: explain.py, readability.py, tests. Reading check failed on drafts at grade 12.0, 9.6, 9.1 and 8.2 (worst case over all sentence shapes); one draft also produced 3 sentences. Final wording drops the percentages (shown on the card) and tops out at 7.6. This was more than 3 tries; the grade formula and limit were not changed. 85 pass.
