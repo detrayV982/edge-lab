@@ -27,7 +27,7 @@ Reading, printing or committing .env or keys; sportsbook accounts; real money or
 7. README, REPORT.md, merge.
 
 ## Status
-Steps 1 to 4 done; docs/ safety test written (102 tests pass); week-9 pushed. Steps 6 and 7 written; merging to main. Pages goes live only after the merge to main and the user's setting. Reading check needed several wording passes; say so in REPORT.md.
+Steps 1 to 4 done; docs/ safety test written (102 tests pass); week-9 pushed. Steps 1 to 7 done, merged into main and pushed. 102 of 102 tests pass. Goal complete. Pages goes live only after the merge to main and the user's setting. Reading check needed several wording passes; say so in REPORT.md.
 
 ## Goal message
 The /goal message pasted on 2026-12-04 (week 9).

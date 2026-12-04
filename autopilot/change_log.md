@@ -22,3 +22,4 @@
 - 2026-12-04 step 5: site_safety.py and tests scanning docs/; week-9 pushed. 102 pass.
 - 2026-12-04 step 6: SHOWANDTELL.md.
 - 2026-12-04 step 7: README, REPORT.md, week-9.md, refresh_data.py (run once, same data.js). Cold start: 102 pass, docs unchanged. evaluate_week7.py was also run and rewrote two week 7 report files with newer data; both restored from git.
+- 2026-12-04 10:37 week-9 fast-forwarded into main and pushed.
