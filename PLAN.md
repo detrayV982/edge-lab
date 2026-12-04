@@ -1,6 +1,6 @@
 # Edge Lab Plan
 
-Active week: 8
+Active week: 9
 
 Edge Lab is an NFL betting analysis tool. It never places real bets or touches real money. Paper bets use fake money only.
 Goal: compare my own win-probability model to the market. Finding that the model does not beat the market is a valid result and gets reported honestly.
@@ -29,11 +29,14 @@ Goal: compare my own win-probability model to the market. Finding that the model
 - [DONE] Added (instructor question: what will you try to close the gap?): recalibration fit only on earlier seasons, then re-score
 - [DONE] Docs: README, REPORT.md, reports/
 
-## Week 9: UI and show and tell
-- [ ] Simple web UI
-- [ ] Plain-language explanation for each pick
-- [ ] Deploy (first week this is allowed)
-- [ ] Prep show and tell for Mon Dec 7
+## Week 9 (due Sun Dec 6): UI and show and tell
+- [DONE] Simple web UI (static page in docs/, built by scripts/build_site.py from cached data)
+- [ ] Plain-language explanation for each pick (src/edgelab/explain.py), with jargon and reading-level tests
+- [ ] Track record section on the site (model vs market scores and week 8 paper ROI)
+- [ ] Added (instructor request): note how the explanation reads to someone who does not bet (LOG.md)
+- [ ] Deploy (first week this is allowed): GitHub Pages from docs/ on main only; Pages is switched on by hand
+- [ ] Prep show and tell for Mon Dec 7 (SHOWANDTELL.md)
+- [ ] README and REPORT.md
 
 ## Week 10 (final due Sun Dec 13): polish
 - [ ] Polish

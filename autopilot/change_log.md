@@ -12,3 +12,7 @@
 - 2026-11-29 12:59:01 step 3: season scores, ROI intervals, run_week8.py; ledgers cross-checked against the games file. Moneyline columns re-checked in the nflreadr dictionary and nfldata DATASETS.md: no timing or closing statement. 57 pass.
 - 2026-11-29 12:59:50 step 4: recalibrate.py (Platt, 5 prior seasons), report script, 3 new tests. Result: Brier and log loss effectively unchanged; bin gap smaller. Found that the week 7 claim about the market curve was wrong (market 0.3-0.4 bin: 0.352 predicted, 0.282 actual). 60 pass.
 - 2026-11-29 13:00:55 step 5: README, REPORT.md, LOG.md, PLAN.md, week-8.md. Cold start in a fresh shell: 60 pass, run_week8.py reproduces results (only ledger timestamps differ).
+
+# Change log (week 9)
+- 2026-12-04 10:31 branch week-9 created from main (fe2f4bf); plans updated. Baseline 60 pass.
+- 2026-12-04 step 1: refreshed nflverse games and 2026 stats from GitHub (results through 2026-12-03; dated copies of the old files kept in data/raw). site_data.py, build_site.py, docs/, 5 tests. 65 pass.

@@ -1,37 +1,33 @@
-# Edge Lab week 8 autopilot plan
+# Edge Lab week 9 autopilot plan
 Re-read this file and PLAN.md after every compaction.
 
 ## Where things stand
-- Started 2026-11-29 12:56 PST. Time cap 3 hours (stop by 15:56).
-- Base commit on main: 0b65868 (equal to origin/main after a fetch). Work branch: week-8.
-- Baseline before any change: 41 of 41 tests pass.
-- data/raw holds nflverse_games.csv and team stats 2006 to 2026. No new data downloads needed.
+- Started 2026-12-04 10:31 PST. Time cap 3 hours (stop by 13:31).
+- Base commit on main: fe2f4bf (equal to origin/main after a fetch). Work branch: week-9.
+- Baseline before any change: 60 of 60 tests pass.
+- data/raw held nflverse files through 2026-11-12; week 9 refreshes games and 2026 team stats from GitHub, keeping dated copies of the old files.
 
 ## Done means
-Every week 8 step in PLAN.md DONE, all tests pass (weeks 6 and 7 included), REPORT.md has pass or fail per week 8 test plus a short honest "Card 5 progress" paragraph, work on GitHub.
+Every week 9 step in PLAN.md DONE, all tests pass (the 60 from weeks 6 to 8 included), REPORT.md has pass or fail per week 9 test plus a short honest "Card 5 progress" paragraph, work on GitHub.
 A step that still fails after 3 attempts is undone and explained in REPORT.md, and then counts as done.
 
 ## Approved
-Branch week-8 from main; commit after each tested step; git push -u origin week-8; after all tests pass, ff-merge into main and git push origin main. Existing .venv and data/raw cache; any download only from github.com or raw.githubusercontent.com. Local git identity only.
+Branch week-9 from main; commit after each tested step; git push -u origin week-9; after all tests pass, ff-merge into main and git push origin main. Existing .venv and data/raw cache. Downloads only from github.com or raw.githubusercontent.com. Local git identity only. Deploy only as GitHub Pages from docs/ on main (the user switches Pages on).
 
 ## Off limits
-Reading, printing or committing .env or keys; sportsbook accounts; real money or bets; paid APIs; scraping; deploying; force-push; deleting history; anything outside ~/edge-lab; live odds calls; week 9 work; anything not named in the goal.
-
-## Choices fixed before seeing any week 8 result
-- Walk-forward: for test season S (2023 on), train on seasons 2007 to S-1.
-- Bet the side whose model probability is at least the threshold above the no-vig market probability. Stake 10 fake dollars. Ties are pushes. One ledger per threshold, starting at 1000 fake dollars, settled in date order.
-- Bootstrap: resample bets, 10000 draws, fixed seed.
-- Recalibration: Platt scaling (logistic fit on the model's log-odds). Window: the 5 seasons before S, each predicted by a model trained only on seasons before it. No other method or window gets tried.
+Reading, printing or committing .env or keys; sportsbook accounts; real money or bets; paid APIs; scraping; live Odds API calls or publishing its data; any other host, account or paid service; force-push; deleting history; anything outside ~/edge-lab; week 10 work.
 
 ## Steps
-1. Backtester and ledger settlement.
-2. Leakage guard and poison tests.
-3. Season-by-season scores, ROI intervals, moneyline column check.
-4. Recalibration and re-score.
-5. Docs, REPORT.md, reports/, push, merge.
+1. Static site in docs/ and scripts/build_site.py.
+2. Explanations (src/edgelab/explain.py) with tests.
+3. Track record section.
+4. LOG.md instructor entry.
+5. docs/ safety test, push (deploy).
+6. SHOWANDTELL.md.
+7. README, REPORT.md, merge.
 
 ## Status
-Steps 1 to 5 done. 60 of 60 tests pass, cold start included.
+Step 1 done (65 tests pass).
 
 ## Goal message
-The /goal message pasted on 2026-11-29 (week 8).
+The /goal message pasted on 2026-12-04 (week 9).

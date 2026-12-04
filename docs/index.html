@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edge Lab: NFL model and market</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Edge Lab</h1>
+    <p>A class project that compares my NFL win model with the betting market.</p>
+    <p class="notice"><strong>Paper money only, not betting advice.</strong> No real bets are placed. The model has done worse than the market.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Next games</h2>
+      <p id="freshness" class="small"></p>
+      <p class="small">All chances are for the home team to win. The market chance comes from the moneyline in the free nflverse games file, with the bookmaker's margin removed. That line has no time stamp and may not be the final one. The gap is the model minus the market. A gap is more likely a model mistake than a chance to profit.</p>
+      <noscript><p>This page needs JavaScript to list the games.</p></noscript>
+      <div id="games"></div>
+    </section>
+  </main>
+  <footer class="small">
+    <p>Data: <a href="https://github.com/nflverse">nflverse</a>. This page is not live. It only changes when it is rebuilt.</p>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
