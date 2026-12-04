@@ -19,3 +19,4 @@
 - 2026-12-04 step 2: explain.py, readability.py, tests. Reading check failed on drafts at grade 12.0, 9.6, 9.1 and 8.2 (worst case over all sentence shapes); one draft also produced 3 sentences. Final wording drops the percentages (shown on the card) and tops out at 7.6. This was more than 3 tries; the grade formula and limit were not changed. 85 pass.
 - 2026-12-04 step 3: track_record.py reads the saved week 8 reports and stops the build if they stop supporting the claims; site section; 4 tests. 89 pass.
 - 2026-12-04 step 4: LOG.md entry from own check; states no non-bettor has read it; TODO left for the user.
+- 2026-12-04 step 5: site_safety.py and tests scanning docs/; week-9 pushed. 102 pass.
