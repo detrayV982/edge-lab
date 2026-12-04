@@ -26,7 +26,8 @@ def test_docs_folder_is_safe_to_publish():
     (".env", "A=1"),
     ("games.csv", "a,b"),
     ("big.js", "x" * 300_000),
-])
+], ids=["hex key", "key setting", "key in address", "secret token", "code host token",
+        "odds service data", "raw data columns", "env file", "data file", "oversize file"])
 def test_scanner_catches_planted_problems(tmp_path, name, text):
     (tmp_path / name).write_text(text)
     assert scan_folder(tmp_path, tmp_path / "no_raw_folder")

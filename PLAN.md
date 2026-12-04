@@ -35,7 +35,7 @@ Goal: compare my own win-probability model to the market. Finding that the model
 - [DONE] Track record section on the site (model vs market scores and week 8 paper ROI)
 - [DONE] Added (instructor request): note how the explanation reads to someone who does not bet (LOG.md)
 - [ ] Deploy (first week this is allowed): GitHub Pages from docs/ on main only; Pages is switched on by hand
-- [ ] Prep show and tell for Mon Dec 7 (SHOWANDTELL.md)
+- [DONE] Prep show and tell for Mon Dec 7 (SHOWANDTELL.md)
 - [ ] README and REPORT.md
 
 ## Week 10 (final due Sun Dec 13): polish
